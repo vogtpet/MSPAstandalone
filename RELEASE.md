@@ -95,9 +95,9 @@ machine.  The MSPA engine remains version 2.4.
 
 This release contains the optimized C implementation.  The output is
 pixel-identical to the archived baseline (`c-baseline-v2.4`), including a
-214,000×152,000 Turkey map.  On that map the optimized build was about 20%
-faster and reduced the measured peak-RAM factor from about 21× to about 18×
-the uncompressed input size.
+214,000×152,000 Turkey map.  On that map (150 OpenMP threads) the optimized
+build used 10.2% less wall-clock time and 25.0% less peak RAM.  The measured
+peak-RAM factor dropped from 24.0× to 18.0× the uncompressed input size.
 
 | Platform | File |
 |---|---|

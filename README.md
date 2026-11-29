@@ -82,11 +82,12 @@ JRC MSPA page when the release is packaged.
 
 The `v2.4.2` release contains the optimized C implementation. The MSPA
 engine is still **2.4** and the output is pixel-identical to the archived
-baseline (`c-baseline-v2.4`). On a 32.5 Gpx test map the optimized code was
-about 20% faster and reduced the measured peak-RAM factor from about 21× to
-about 18× the uncompressed input size. The `v2.4.1` release remains available
-for the previous C implementation, and the original C source is archived at
-tag `c-baseline-v2.4` (see [`source/ARCHIVE.md`](source/ARCHIVE.md)).
+baseline (`c-baseline-v2.4`). On the 32.5 Gpx Turkey map the optimized code
+used 10.2% less wall-clock time and 25.0% less peak RAM; the measured peak-RAM
+factor dropped from 24.0× to 18.0× the uncompressed input size. The `v2.4.1`
+release remains available for the previous C implementation, and the original
+C source is archived at tag `c-baseline-v2.4` (see
+[`source/ARCHIVE.md`](source/ARCHIVE.md)).
 
 The default Linux x86_64 binary is now built on **Ubuntu 22.04** and requires
 **glibc 2.35 or newer**; this covers Ubuntu 22.04/24.04 and Debian 12/13. The

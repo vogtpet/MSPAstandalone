@@ -6,9 +6,19 @@ machine. The MSPA engine remains **version 2.4**.
 
 This release contains the optimized C implementation. The algorithm and every
 output class are unchanged: the result is pixel-identical to the archived
-baseline (`c-baseline-v2.4`), including a 214,000×152,000 Turkey map. On that
-map the optimized build was about 20% faster and reduced the measured peak-RAM
-factor from about 21× to about **18×** the uncompressed input size.
+baseline (`c-baseline-v2.4`), including a 214,000×152,000 Turkey map.
+
+Measured on that map with 150 OpenMP threads:
+
+| | Original C | Optimized C |
+|---|---:|---:|
+| Wall time | 11,935.71 s (3 h 18 min 56 s) | 10,715.17 s (2 h 58 min 35 s) |
+| Peak RSS | 763,001,468 KB (727.7 GiB) | 572,375,664 KB (545.9 GiB) |
+| Peak-RAM factor | 24.0× uncompressed | **18.0×** uncompressed |
+
+The optimized build used **10.2% less wall-clock time** (1.11× faster, about
+20 minutes saved) and **25.0% less peak RAM** (1.33× lower, about 182 GiB
+saved), with identical per-pixel output.
 
 | Platform | File |
 |---|---|
