@@ -39,8 +39,8 @@ The image below illustrates the MSPA segmentation procedure of a binary mask:
 
 | Target        | Operating system            | CPU        | Toolchain                     |
 |---------------|-----------------------------|------------|-------------------------------|
-| `Linux`       | Linux (glibc 2.35+, built on Ubuntu 22.04) | x86_64   | GCC (distribution packages)   |
-| `Linux_ARM`   | Linux (glibc 2.35+, built on Ubuntu 22.04) | aarch64  | GCC (distribution packages)   |
+| `Linux`       | Linux (GLIBC 2.34 or newer; built on Ubuntu 22.04) | x86_64   | GCC (distribution packages)   |
+| `Linux_ARM`   | Linux (GLIBC 2.34 or newer; built on Ubuntu 22.04) | aarch64  | GCC (distribution packages)   |
 | `macOS_ARM`   | macOS (Apple Silicon)       | Apple Silicon | Homebrew GCC (auto-detected) |
 | `Windows`     | Windows 10/11               | x86_64     | MSYS2 UCRT64 (GCC)            |
 | `Windows_ARM` | Windows 11                  | ARM64      | MSYS2 CLANGARM64 (Clang)      |
@@ -61,9 +61,9 @@ Prebuilt binaries are attached to the
 
 | Archive | Platform |
 |---|---|
-| [mspa-2.4.2-linux-x86_64.tar.gz](https://github.com/vogtpet/MSPAstandalone/releases/download/v2.4.2/mspa-2.4.2-linux-x86_64.tar.gz) | Linux x86_64 (glibc 2.35+, Ubuntu 22.04 build) |
+| [mspa-2.4.2-linux-x86_64.tar.gz](https://github.com/vogtpet/MSPAstandalone/releases/download/v2.4.2/mspa-2.4.2-linux-x86_64.tar.gz) | Linux x86_64 (GLIBC 2.34 or newer) |
 | [mspa-2.4.2-linux-x86_64-glibc2.31.tar.gz](https://github.com/vogtpet/MSPAstandalone/releases/download/v2.4.2/mspa-2.4.2-linux-x86_64-glibc2.31.tar.gz) | Linux x86_64, older glibc (Debian 11 build) |
-| [mspa-2.4.2-linux-aarch64.tar.gz](https://github.com/vogtpet/MSPAstandalone/releases/download/v2.4.2/mspa-2.4.2-linux-aarch64.tar.gz) | Linux aarch64 / ARM64 (glibc 2.35+) |
+| [mspa-2.4.2-linux-aarch64.tar.gz](https://github.com/vogtpet/MSPAstandalone/releases/download/v2.4.2/mspa-2.4.2-linux-aarch64.tar.gz) | Linux aarch64 / ARM64 (GLIBC 2.34 or newer) |
 | [mspa-2.4.2-macos-arm64.tar.gz](https://github.com/vogtpet/MSPAstandalone/releases/download/v2.4.2/mspa-2.4.2-macos-arm64.tar.gz) | macOS Apple Silicon |
 | [mspa-2.4.2-windows-x86_64.zip](https://github.com/vogtpet/MSPAstandalone/releases/download/v2.4.2/mspa-2.4.2-windows-x86_64.zip) | Windows x86_64 |
 | [mspa-2.4.2-windows-arm64.zip](https://github.com/vogtpet/MSPAstandalone/releases/download/v2.4.2/mspa-2.4.2-windows-arm64.zip) | Windows ARM64 |
@@ -89,11 +89,12 @@ release remains available for the previous C implementation, and the original
 C source is archived at tag `c-baseline-v2.4` (see
 [`source/ARCHIVE.md`](source/ARCHIVE.md)).
 
-The default Linux x86_64 binary is now built on **Ubuntu 22.04** and requires
-**glibc 2.35 or newer**; this covers Ubuntu 22.04/24.04 and Debian 12/13. The
-extra `...-glibc2.31.tar.gz` archive is built on Debian 11 and requires only
-**glibc 2.31 or newer** for older systems. The Linux aarch64 archive is built
-on Ubuntu 22.04 and requires glibc 2.35 or newer. All variants produce
+The default Linux x86_64 binary is built on **Ubuntu 22.04** and requires
+**GLIBC 2.34 or newer** (tested with the distribution GLIBC 2.35); this covers
+Ubuntu 22.04/24.04 and Debian 12/13. The extra `...-glibc2.31.tar.gz` archive
+is built on Debian 11 and requires **GLIBC 2.31 or newer** for older systems.
+The Linux aarch64 archive is built on Ubuntu 22.04 and requires **GLIBC 2.34
+or newer**. All variants produce
 identical MSPA output. For other architectures, build from source on an older
 distribution; see [Building](#building).
 
@@ -259,10 +260,10 @@ Then run one of:
 ```
 
 The Linux binaries are dynamically linked against the system C library. The
-official release is built on Ubuntu 22.04 (glibc 2.35) and runs on
-distributions with glibc 2.35 or newer; the Debian 11 compatibility build
-requires only glibc 2.31. Build on an older distribution if you need to
-support even older systems.
+official release is built on Ubuntu 22.04 and runs on distributions with
+**GLIBC 2.34 or newer** (tested with GLIBC 2.35); the Debian 11 compatibility
+build requires **GLIBC 2.31 or newer**. Build on an older distribution if you
+need to support even older systems.
 
 ### MS-Windows x86_64 (MSYS2 UCRT64)
 

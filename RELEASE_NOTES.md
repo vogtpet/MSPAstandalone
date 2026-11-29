@@ -30,9 +30,9 @@ saved), with identical per-pixel output.
 | Windows ARM64 | `mspa-2.4.2-windows-arm64.zip` |
 
 The default Linux x86_64 and aarch64 binaries are built on Ubuntu 22.04 and
-require **glibc 2.35 or newer**. The extra `...-glibc2.31.tar.gz` archive is
-built on Debian 11 and requires only **glibc 2.31 or newer**. All variants
-produce identical MSPA output.
+require **GLIBC 2.34 or newer** (tested with the distribution GLIBC 2.35).
+The extra `...-glibc2.31.tar.gz` archive is built on Debian 11 and requires
+**GLIBC 2.31 or newer**. All variants produce identical MSPA output.
 
 The macOS archive contains a single self-contained executable. The binary
 is ad-hoc signed and not notarised. After extracting, clear the quarantine

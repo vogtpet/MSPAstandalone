@@ -32,9 +32,9 @@ does not match the host and runs both pixel comparisons:
 | `Windows_ARM` | MSYS2 CLANGARM64 | `./source/deploy.sh Windows_ARM` |
 
 The default Linux x86_64 and aarch64 binaries are built on Ubuntu 22.04 and
-require glibc 2.35 or newer.  This covers Ubuntu 22.04/24.04 and Debian
-12/13.  Also produce a Debian 11 build (glibc 2.31) as a compatibility
-archive; name it `mspa-<version>-linux-x86_64-glibc2.31.tar.gz` and add it to
+require GLIBC 2.34 or newer (tested with GLIBC 2.35).  This covers Ubuntu
+22.04/24.04 and Debian 12/13.  Also produce a Debian 11 build (glibc 2.31)
+as a compatibility archive; name it `mspa-<version>-linux-x86_64-glibc2.31.tar.gz` and add it to
 `SHA256SUMS`.  Ubuntu 22.04 and Debian 11 do not provide a separate static
 `libsharpyuv`; the makefiles detect it and omit it automatically.
 
@@ -109,9 +109,9 @@ peak-RAM factor dropped from 24.0× to 18.0× the uncompressed input size.
 | Windows ARM64 | `mspa-2.4.2-windows-arm64.zip` |
 
 The default Linux x86_64 and aarch64 binaries are built on Ubuntu 22.04 and
-require glibc 2.35 or newer.  The extra `...-glibc2.31.tar.gz` archive is
-built on Debian 11 and requires only glibc 2.31 or newer.  All produce
-identical MSPA output.
+require **GLIBC 2.34 or newer** (tested with GLIBC 2.35).  The extra
+`...-glibc2.31.tar.gz` archive is built on Debian 11 and requires
+**GLIBC 2.31 or newer**.  All produce identical MSPA output.
 
 The macOS archive contains a single self-contained executable. The binary
 is ad-hoc signed and not notarised. After extracting, clear the quarantine
