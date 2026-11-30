@@ -16,14 +16,30 @@ if not defined NUMBA_THREADING_LAYER (
     )
 )
 
-rem An explicit interpreter (full path) always wins.
+rem An explicit interpreter (full path) always wins.  If it is a bare Python
+rem without the MSPA packages, use it to create/repair the project venv instead
+rem of failing later with ModuleNotFoundError.
 if defined MSPA_PYTHON (
-    if exist "%MSPA_PYTHON%" (
-        "%MSPA_PYTHON%" "%HERE%run_mspa.py" %*
-        exit /b %errorlevel%
+    if not exist "%MSPA_PYTHON%" (
+        echo ERROR: MSPA_PYTHON not found: %MSPA_PYTHON% 1>&2
+        exit /b 2
     )
-    echo ERROR: MSPA_PYTHON not found: %MSPA_PYTHON% 1>&2
-    exit /b 2
+    "%MSPA_PYTHON%" -c "import numpy, scipy, PIL" >nul 2>&1
+    if errorlevel 1 (
+        echo "%MSPA_PYTHON%" has no MSPA Python packages.
+        echo Creating "%VENV%" from it ...
+        "%MSPA_PYTHON%" -m venv "%VENV%" >nul 2>&1
+        if exist "%VENV%\Scripts\python.exe" (
+            set "PY=%VENV%\Scripts\python.exe"
+            goto check
+        )
+        echo ERROR: could not create a virtual environment from MSPA_PYTHON. 1>&2
+        echo Unset MSPA_PYTHON to use the normal Python discovery: 1>&2
+        echo     set "MSPA_PYTHON=" 1>&2
+        exit /b 2
+    )
+    "%MSPA_PYTHON%" "%HERE%run_mspa.py" %*
+    exit /b %errorlevel%
 )
 
 rem Reuse an existing project environment.

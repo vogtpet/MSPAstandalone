@@ -78,8 +78,25 @@ if [ -n "${MSPA_PYTHON:-}" ]; then
         exit 2
     fi
     if ! deps_ok "$MSPA_PYTHON"; then
-        echo "ERROR: MSPA_PYTHON lacks numpy/scipy/Pillow:" >&2
+        echo "MSPA_PYTHON has no MSPA Python packages:" >&2
         echo "       $MSPA_PYTHON" >&2
+        echo "Creating $here/.venv from it ..." >&2
+        if ! "$MSPA_PYTHON" -m venv "$here/.venv"; then
+            echo "ERROR: could not create a virtual environment from MSPA_PYTHON." >&2
+            echo "Unset MSPA_PYTHON to use normal Python discovery: unset MSPA_PYTHON" >&2
+            exit 2
+        fi
+        venv_python="$here/.venv/bin/python"
+        if [ ! -x "$venv_python" ]; then
+            venv_python="$here/.venv/Scripts/python.exe"
+        fi
+        if ! install_deps "$venv_python"; then
+            exit 2
+        fi
+        if deps_ok "$venv_python"; then
+            run_with "$venv_python" "$@"
+        fi
+        echo "ERROR: dependency installation did not complete." >&2
         exit 2
     fi
     run_with "$MSPA_PYTHON" "$@"

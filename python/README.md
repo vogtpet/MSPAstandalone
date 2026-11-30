@@ -289,7 +289,8 @@ expected to fit. For a map that needs disk-backed processing:
 ```
 
 `MSPA_PYTHON=/path/to/python` can override the interpreter used by the
-launcher.
+launcher.  If that interpreter has no NumPy/SciPy/Pillow, the launcher uses it
+to create/repair the project `.venv` and installs the requirements there.
 
 Input must follow the MSPA convention: `0` = nodata, `1` = background,
 `2` = foreground. The output is a palette TIFF with the same class codes as
