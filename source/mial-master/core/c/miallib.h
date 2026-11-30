@@ -399,6 +399,7 @@ extern ERROR_TYPE write_image_data(FILE *fp, IMAGE *im, int pc);
 extern ERROR_TYPE write_ColorMap_tiff(IMAGE *im, char *fn);
 extern ERROR_TYPE write_tiff(IMAGE *im, char *fn);
 extern ERROR_TYPE writeTiffOneStripPerLine(IMAGE *im, char *fn, char *desc);
+extern ERROR_TYPE writeTiffOneStripPerLineGeo(IMAGE *im, char *fn, char *desc, char *software, char *input_fn);
 
 /* imio2.c */
 extern IMAGE *GetGeoKey(char *fname, char *keyname);

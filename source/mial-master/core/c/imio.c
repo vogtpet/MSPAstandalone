@@ -1090,7 +1090,83 @@ ERROR_TYPE write_tiff(IMAGE *im, char *fn)
 }
 
 
-ERROR_TYPE writeTiffOneStripPerLine(IMAGE *im, char *fn, char *desc)
+/*
+ * GeoTIFF support for the MSPA output.
+ *
+ * libtiff does not define the GeoTIFF private tags by default.  Register the
+ * standard tags so that they can be copied from the input file, while keeping
+ * the build independent of libgeotiff/PROJ.
+ */
+static const TIFFFieldInfo mspa_geo_field_info[] = {
+    {33550, TIFF_VARIABLE, TIFF_VARIABLE, TIFF_DOUBLE,
+     FIELD_CUSTOM, 1, 1, (char *)"GeoPixelScale"},
+    {33922, TIFF_VARIABLE, TIFF_VARIABLE, TIFF_DOUBLE,
+     FIELD_CUSTOM, 1, 1, (char *)"GeoModelTiepoint"},
+    {34264, TIFF_VARIABLE, TIFF_VARIABLE, TIFF_DOUBLE,
+     FIELD_CUSTOM, 1, 1, (char *)"GeoModelTransformation"},
+    {34735, TIFF_VARIABLE, TIFF_VARIABLE, TIFF_SHORT,
+     FIELD_CUSTOM, 1, 1, (char *)"GeoKeyDirectory"},
+    {34736, TIFF_VARIABLE, TIFF_VARIABLE, TIFF_DOUBLE,
+     FIELD_CUSTOM, 1, 1, (char *)"GeoDoubleParams"},
+    /* libtiff's ASCII setter requires a uint32 count (VARIABLE2). */
+    {34737, TIFF_VARIABLE2, TIFF_VARIABLE2, TIFF_ASCII,
+     FIELD_CUSTOM, 1, 1, (char *)"GeoAsciiParams"}
+};
+
+static void mspa_register_geo_fields(TIFF *tif)
+{
+    TIFFFieldInfo missing[sizeof(mspa_geo_field_info) /
+                          sizeof(mspa_geo_field_info[0])];
+    uint32_t i, n = 0;
+
+    if (tif == NULL)
+        return;
+    for (i = 0; i < sizeof(mspa_geo_field_info) /
+                        sizeof(mspa_geo_field_info[0]); i++) {
+        if (TIFFFindField(tif, mspa_geo_field_info[i].field_tag,
+                          TIFF_ANY) == NULL)
+            missing[n++] = mspa_geo_field_info[i];
+    }
+    if (n > 0)
+        (void)TIFFMergeFieldInfo(tif, missing, n);
+}
+
+static void mspa_copy_geotiff_tags(TIFF *src, TIFF *dst)
+{
+    uint16_t c16;
+    uint32_t c32;
+    void *v;
+    float xres = 100.0f, yres = 100.0f;
+    uint16_t unit = RESUNIT_INCH;
+
+#define MSPA_COPY_GEO16(tag)                                            \
+    do {                                                                \
+        c16 = 0; v = NULL;                                              \
+        if (TIFFGetField(src, (tag), &c16, &v) && v != NULL)            \
+            (void)TIFFSetField(dst, (tag), c16, v);                     \
+    } while (0)
+
+    MSPA_COPY_GEO16(33550);  /* GeoPixelScale */
+    MSPA_COPY_GEO16(33922);  /* GeoModelTiepoint */
+    MSPA_COPY_GEO16(34264);  /* GeoModelTransformation */
+    MSPA_COPY_GEO16(34735);  /* GeoKeyDirectory */
+    MSPA_COPY_GEO16(34736);  /* GeoDoubleParams */
+#undef MSPA_COPY_GEO16
+
+    c32 = 0; v = NULL;
+    if (TIFFGetField(src, 34737, &c32, &v) && v != NULL)
+        (void)TIFFSetField(dst, 34737, c32, v);  /* GeoAsciiParams */
+
+    (void)TIFFGetField(src, TIFFTAG_XRESOLUTION, &xres);
+    (void)TIFFGetField(src, TIFFTAG_YRESOLUTION, &yres);
+    (void)TIFFGetField(src, TIFFTAG_RESOLUTIONUNIT, &unit);
+    (void)TIFFSetField(dst, TIFFTAG_XRESOLUTION, xres);
+    (void)TIFFSetField(dst, TIFFTAG_YRESOLUTION, yres);
+    (void)TIFFSetField(dst, TIFFTAG_RESOLUTIONUNIT, unit);
+}
+
+ERROR_TYPE writeTiffOneStripPerLineGeo(IMAGE *im, char *fn, char *desc,
+                                       char *software, char *input_fn)
 {
     TIFF *tif;
     int nx  = GetImNx(im);
@@ -1126,6 +1202,7 @@ ERROR_TYPE writeTiffOneStripPerLine(IMAGE *im, char *fn, char *desc)
       errputstr(buf);
       return ERROR;
     }
+    mspa_register_geo_fields(tif);
 
     TIFFSetField(tif, TIFFTAG_IMAGEWIDTH, nx);
     TIFFSetField(tif, TIFFTAG_IMAGELENGTH, ny);
@@ -1179,9 +1256,19 @@ ERROR_TYPE writeTiffOneStripPerLine(IMAGE *im, char *fn, char *desc)
     TIFFSetField(tif, TIFFTAG_SOFTWARE, "mialisp");
 #endif
 #ifdef FSP
-    TIFFSetField(tif, TIFFTAG_SOFTWARE, "mspa v2.4");
+    TIFFSetField(tif, TIFFTAG_SOFTWARE,
+                 software ? software : "mspa v2.4");
 #endif
     TIFFSetField(tif, TIFFTAG_IMAGEDESCRIPTION, imdesc);
+
+    if (input_fn != NULL) {
+      TIFF *src = TIFFOpen(input_fn, "r");
+      if (src != NULL) {
+        mspa_register_geo_fields(src);
+        mspa_copy_geotiff_tags(src, tif);
+        TIFFClose(src);
+      }
+    }
 
     lbuf=(void *)malloc(nx*bpp);
     if (lbuf==NULL){
@@ -1203,6 +1290,11 @@ ERROR_TYPE writeTiffOneStripPerLine(IMAGE *im, char *fn, char *desc)
     free(lbuf);
     TIFFClose(tif);
     return NO_ERROR;
+}
+
+ERROR_TYPE writeTiffOneStripPerLine(IMAGE *im, char *fn, char *desc)
+{
+    return writeTiffOneStripPerLineGeo(im, fn, desc, NULL, NULL);
 }
 
 /*
