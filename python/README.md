@@ -85,7 +85,7 @@ or install the ARM64 3.13 package from python.org, then either let the launcher
 find it or pin it explicitly:
 
 ```bat
-set MSPA_PYTHON=%LOCALAPPDATA%\Programs\Python\Python313-arm64\python.exe
+set "MSPA_PYTHON=%LOCALAPPDATA%\Programs\Python\Python313-arm64\python.exe"
 run_mspa.bat -i input.tif -o output.tif
 ```
 
@@ -107,7 +107,7 @@ registered interpreters, enable "Add Python to PATH" in the installer, or pass
 the full path explicitly:
 
 ```bat
-set MSPA_PYTHON=%LOCALAPPDATA%\Programs\Python\Python313-arm64\python.exe
+set "MSPA_PYTHON=%LOCALAPPDATA%\Programs\Python\Python313-arm64\python.exe"
 run_mspa.bat -i input.tif -o output.tif
 ```
 

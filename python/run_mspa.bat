@@ -99,7 +99,7 @@ if not defined PY (
     echo Already installed?  List the registered interpreters with: 1>&2
     echo     py -0p 1>&2
     echo or pass the full path explicitly, for example: 1>&2
-    echo     set MSPA_PYTHON=%%LOCALAPPDATA%%\Programs\Python\Python313-arm64\python.exe 1>&2
+    echo     set "MSPA_PYTHON=%%LOCALAPPDATA%%\Programs\Python\Python313-arm64\python.exe" 1>&2
     echo     run_mspa.bat -i input.tif -o output.tif 1>&2
     echo. 1>&2
     echo If "python" opens the Microsoft Store, disable the App Execution 1>&2
