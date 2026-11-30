@@ -61,14 +61,14 @@ Prebuilt binaries are attached to the
 
 | Archive | Platform |
 |---|---|
-| [mspa-2.4.2-linux-x86_64.tar.gz](https://github.com/vogtpet/MSPAstandalone/releases/download/v2.4.2/mspa-2.4.2-linux-x86_64.tar.gz) | Linux x86_64 (GLIBC 2.34 or newer) |
-| [mspa-2.4.2-linux-x86_64-glibc2.31.tar.gz](https://github.com/vogtpet/MSPAstandalone/releases/download/v2.4.2/mspa-2.4.2-linux-x86_64-glibc2.31.tar.gz) | Linux x86_64, older glibc (Debian 11 build) |
-| [mspa-2.4.2-linux-aarch64.tar.gz](https://github.com/vogtpet/MSPAstandalone/releases/download/v2.4.2/mspa-2.4.2-linux-aarch64.tar.gz) | Linux aarch64 / ARM64 (GLIBC 2.34 or newer) |
-| [mspa-2.4.2-macos-arm64.tar.gz](https://github.com/vogtpet/MSPAstandalone/releases/download/v2.4.2/mspa-2.4.2-macos-arm64.tar.gz) | macOS Apple Silicon |
-| [mspa-2.4.2-windows-x86_64.zip](https://github.com/vogtpet/MSPAstandalone/releases/download/v2.4.2/mspa-2.4.2-windows-x86_64.zip) | Windows x86_64 |
-| [mspa-2.4.2-windows-arm64.zip](https://github.com/vogtpet/MSPAstandalone/releases/download/v2.4.2/mspa-2.4.2-windows-arm64.zip) | Windows ARM64 |
+| [mspa-2.4.3-linux-x86_64.tar.gz](https://github.com/vogtpet/MSPAstandalone/releases/download/v2.4.3/mspa-2.4.3-linux-x86_64.tar.gz) | Linux x86_64 (GLIBC 2.34 or newer) |
+| [mspa-2.4.3-linux-x86_64-glibc2.31.tar.gz](https://github.com/vogtpet/MSPAstandalone/releases/download/v2.4.3/mspa-2.4.3-linux-x86_64-glibc2.31.tar.gz) | Linux x86_64, older glibc (Debian 11 build) |
+| [mspa-2.4.3-linux-aarch64.tar.gz](https://github.com/vogtpet/MSPAstandalone/releases/download/v2.4.3/mspa-2.4.3-linux-aarch64.tar.gz) | Linux aarch64 / ARM64 (GLIBC 2.34 or newer) |
+| [mspa-2.4.3-macos-arm64.tar.gz](https://github.com/vogtpet/MSPAstandalone/releases/download/v2.4.3/mspa-2.4.3-macos-arm64.tar.gz) | macOS Apple Silicon |
+| [mspa-2.4.3-windows-x86_64.zip](https://github.com/vogtpet/MSPAstandalone/releases/download/v2.4.3/mspa-2.4.3-windows-x86_64.zip) | Windows x86_64 |
+| [mspa-2.4.3-windows-arm64.zip](https://github.com/vogtpet/MSPAstandalone/releases/download/v2.4.3/mspa-2.4.3-windows-arm64.zip) | Windows ARM64 |
 
-Every release also includes a [`SHA256SUMS`](https://github.com/vogtpet/MSPAstandalone/releases/download/v2.4.2/SHA256SUMS) file:
+Every release also includes a [`SHA256SUMS`](https://github.com/vogtpet/MSPAstandalone/releases/download/v2.4.3/SHA256SUMS) file:
 
 ```sh
 sha256sum -c SHA256SUMS       # Linux
@@ -80,14 +80,15 @@ On Windows, check a file with `certutil -hashfile <file> SHA256`.
 Every archive also contains the current `MSPA_Guide.pdf`, downloaded from the
 JRC MSPA page when the release is packaged.
 
-The `v2.4.2` release contains the optimized C implementation. The MSPA
-engine is still **2.4** and the output is pixel-identical to the archived
-baseline (`c-baseline-v2.4`). On the 32.5 Gpx Turkey map the optimized code
-used 10.2% less wall-clock time and 25.0% less peak RAM; the measured peak-RAM
-factor dropped from 24.0× to 18.0× the uncompressed input size. The `v2.4.1`
-release remains available for the previous C implementation, and the original
-C source is archived at tag `c-baseline-v2.4` (see
-[`source/ARCHIVE.md`](source/ARCHIVE.md)).
+The `v2.4.3` release adds the GTB `ImageDescription`/`Software` header and
+preserves GeoTIFF georeferencing tags from the input. It builds on the
+optimized C implementation: the MSPA engine is still **2.4** and the output is
+pixel-identical to the archived baseline (`c-baseline-v2.4`). On the 32.5 Gpx
+Turkey map the optimized code used 10.2% less wall-clock time and 25.0% less
+peak RAM; the measured peak-RAM factor dropped from 24.0× to 18.0× the
+uncompressed input size. The `v2.4.1` release remains available for the
+previous C implementation, and the original C source is archived at tag
+`c-baseline-v2.4` (see [`source/ARCHIVE.md`](source/ARCHIVE.md)).
 
 The default Linux x86_64 binary is built on **Ubuntu 22.04** and requires
 **GLIBC 2.34 or newer** (tested with the distribution GLIBC 2.35); this covers
@@ -107,7 +108,7 @@ downloaded files. After extracting the archive, clear the quarantine from the
 whole folder and run it:
 
 ```sh
-cd mspa-2.4.2-macos-arm64
+cd mspa-2.4.3-macos-arm64
 xattr -cr .
 ./mspa_macOS_ARM -help
 ```
