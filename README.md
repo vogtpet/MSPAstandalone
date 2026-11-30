@@ -376,9 +376,12 @@ differs. Set `MSPA_SKIP_VERIFY=1` to skip this check, for example while
 experimenting with a modified algorithm.
 
 The TIFF output contains a `Software` tag and a timestamp, so two runs are not
-byte-identical; only the pixel values are compared. `source/testing/compare_outputs.py`
-is an alternative comparison script (requires Pillow), and
-`source/testing/README.md` lists the expected class counts for the test image.
+byte-identical; only the pixel values are compared. The output also carries
+the GTB-style `ImageDescription` and `Software` tags, and when the input is a
+GeoTIFF its GeoTIFF tags, resolution and resolution unit are copied to the
+output. `source/testing/compare_outputs.py` is an alternative comparison
+script (requires Pillow), and `source/testing/README.md` lists the expected
+class counts for the test image.
 
 ## Python implementation (alternative)
 
