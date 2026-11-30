@@ -52,7 +52,7 @@ cd python
 ./run_mspa.sh -i input.tif -o output.tif
 ```
 
-If no usable `.venv` exists, it creates one with Python 3.10-3.14 and installs
+If no usable `.venv` exists, it creates one with Python 3.10-3.15 and installs
 `requirements.txt`.  If an existing environment is missing packages, it
 installs them; if it is unusable, the script tells you to remove it and rerun.
 On Ubuntu you may need `sudo apt install python3-venv` (and the matching
@@ -60,12 +60,44 @@ versioned package, for example `python3.14-venv python3-pip`).  A `.venv`
 created before those packages were installed can lack `pip`; the launcher
 bootstraps it with `ensurepip`, and removing `.venv` also recreates it cleanly.
 
-Python 3.10-3.13 use Numba 0.61; Python 3.14 uses Numba 0.68, which has
-Python 3.14 wheels for Linux, Windows and Apple-silicon macOS.  There is no
-Numba 0.68 wheel for Intel macOS, so Python 3.14 on an Intel Mac falls back to
-the slow pure-Python engine; use Python 3.12/3.13 there.  Use the standard
-GIL-enabled build: the free-threaded `3.14t` build has no Numba wheel on
-Linux/Windows.  On native Windows ARM64 use Python 3.12 or newer.
+Python 3.10-3.13 use Numba 0.61; Python 3.14/3.15 use Numba 0.68, which has
+wheels for Linux x86_64/aarch64, Windows x86_64 and Apple-silicon macOS.
+There is no Numba 0.68 wheel for Intel macOS, so Python 3.14/3.15 on an Intel
+Mac falls back to the slow pure-Python engine; use Python 3.12/3.13 there.
+There is also no Numba 3.15 wheel for native Windows ARM64: use Python
+3.12-3.14 on that combination.  Use the standard GIL-enabled build; the
+free-threaded `3.14t`/`3.15t` builds have no Numba wheel on Linux/Windows.
+
+## Choosing an older Python
+
+The launchers prefer Python 3.13/3.12 (the Numba 0.61 branch), then 3.14/3.15.
+If a newer Python is the only system default, install a supported version
+side by side; there is no need to uninstall the newer one.
+
+On Windows:
+
+```bat
+winget install Python.Python.3.13
+py -0p
+```
+
+or install the ARM64 3.13 package from python.org, then either let the launcher
+find it or pin it explicitly:
+
+```bat
+set MSPA_PYTHON=%LOCALAPPDATA%\Programs\Python\Python313-arm64\python.exe
+run_mspa.bat -i input.tif -o output.tif
+```
+
+On Fedora:
+
+```sh
+sudo dnf install python3.13 python3.13-devel
+MSPA_PYTHON=/usr/bin/python3.13 ./run_mspa.sh -i input.tif -o output.tif
+```
+
+Python 3.15 is supported on Fedora/Linux, Windows x86_64 and macOS ARM.  Native
+Windows ARM64 stays on 3.12-3.14 because Numba has no 3.15 ARM64 wheel.
 
 The batch launcher looks for `py -3.x`, `python3.x`, and the standard install
 paths.  Native Windows-on-ARM installs live in a directory such as
@@ -313,7 +345,7 @@ MSPA_NUMBA_LAYER=omp ./run_mspa.sh -i input.tif -o output.tif
 Installing `tbb` into the venv is optional; the default workqueue path does
 not need it.
 
-Python 3.10-3.14 are supported when Numba provides wheels for the platform
+Python 3.10-3.15 are supported when Numba provides wheels for the platform
 (see the install notes above).  If Numba is unavailable the engine still
 produces identical results, but runs in a much slower pure-Python mode.
 

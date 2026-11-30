@@ -17,7 +17,16 @@ deps_ok() {
 }
 
 supported_python() {
-    "$1" -c 'import sys; raise SystemExit(0 if (3, 10) <= sys.version_info[:2] <= (3, 14) else 1)' >/dev/null 2>&1
+    "$1" -c 'import sys, platform
+v = sys.version_info[:2]
+ok = (3, 10) <= v <= (3, 15)
+# Numba 0.68 has no 3.15 wheel for native Windows ARM64.
+if v == (3, 15) and sys.platform == "win32" and platform.machine() == "ARM64":
+    ok = False
+# Numba has no free-threaded wheels for the MSPA-supported combinations.
+if hasattr(sys, "_is_gil_enabled") and not sys._is_gil_enabled():
+    ok = False
+raise SystemExit(0 if ok else 1)' >/dev/null 2>&1
 }
 
 ensure_pip() {
@@ -109,16 +118,17 @@ done
 
 # Fresh setup: pick a Python version supported by Numba.
 python_bin=""
-for candidate in python3.13 python3.12 python3.14 python3.11 python3.10 python3; do
+for candidate in python3.13 python3.12 python3.14 python3.15 python3.11 python3.10 python3; do
     if command -v "$candidate" >/dev/null 2>&1 && supported_python "$candidate"; then
         python_bin="$(command -v "$candidate")"
         break
     fi
 done
 if [ -z "$python_bin" ]; then
-    echo "ERROR: no Python 3.10-3.14 interpreter found." >&2
-    echo "On Ubuntu install the matching venv package, for example:" >&2
-    echo "  sudo apt install python3.13-venv" >&2
+    echo "ERROR: no usable Python 3.10-3.15 interpreter found." >&2
+    echo "On Ubuntu/Fedora install a supported interpreter, for example:" >&2
+    echo "  sudo apt install python3.13-venv     # Ubuntu/Debian" >&2
+    echo "  sudo dnf install python3.13          # Fedora" >&2
     exit 2
 fi
 
@@ -127,6 +137,8 @@ if ! "$python_bin" -m venv "$here/.venv"; then
     echo "ERROR: could not create the virtual environment." >&2
     echo "On Ubuntu you may need: sudo apt install python3-venv" >&2
     echo "or the version-specific package, e.g. sudo apt install python3.14-venv" >&2
+    echo "On Fedora, an older side-by-side Python is enough: python3.13 or python3.14" >&2
+    echo "Use the standard GIL-enabled build; free-threaded 3.14t/3.15t is not supported by Numba here." >&2
     exit 2
 fi
 
