@@ -129,7 +129,7 @@ mspa -i <input> [-o <output>] [-odir <dir>] [-eew <width>]
 
 | Option        | Meaning                                                        | Default     |
 |---------------|----------------------------------------------------------------|-------------|
-| `-i <file>`   | input image (binary or grey level, TIFF or other miallib format) | required  |
+| `-i <file>`   | input image (binary or grey level, GeoTIFF or TIFF)            | required    |
 | `-o <file>`   | output image                                                   | `out.tif`   |
 | `-odir <dir>` | output directory                                               | `./`        |
 | `-eew <n>`    | effective edge width                                           | `1.0`       |
@@ -495,9 +495,10 @@ respective library packages.
 ## Upstream modifications
 
 The source code of MSPAstandalone (`source/`) is based on a snapshot of the JRC
-sources [miallib](https://github.com/ec-jrc/jeolib-miallib). The upstream code
-was written for Linux x86_64. The following changes make the same source tree
-compile and run on Windows and macOS, on x86_64 and aarch64:
+sources [miallib](https://github.com/ec-jrc/jeolib-miallib) and
+[fsp](https://github.com/ec-jrc/GTB/tree/main/external_sources/fsp). The
+upstream code was written for Linux x86_64. The following changes make the
+same source tree compile and run on Windows and macOS, on x86_64 and aarch64:
 
 * the build system detects the target architecture and the compiler
   (GCC/Clang) and uses the matching OpenMP flags;
