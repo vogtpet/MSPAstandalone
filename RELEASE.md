@@ -2,7 +2,7 @@
 
 This document describes how to produce a release of the standalone MSPA
 binaries. The MSPA engine version is **2.4** (the same version shown by
-`mspa -help` and written into the TIFF metadata).  Release `v2.4.3` is the
+`mspa -help` and written into the TIFF metadata).  Release `v2.4.4` is the
 first release built from the optimized C implementation; the original C
 source is archived at tag `c-baseline-v2.4`.
 
@@ -56,17 +56,17 @@ They are ignored by git. Do not commit them.
 ## 4. Package
 
 ```sh
-./packaging/package_release.sh 2.4.3
+./packaging/package_release.sh 2.4.4
 ```
 
-This creates `release/mspa-2.4.3/` with one archive per platform (including
+This creates `release/mspa-2.4.4/` with one archive per platform (including
 `LICENSE`, `README.md` and `CITATION.cff`) plus `SHA256SUMS`.
 
 ## 5. Tag
 
 ```sh
-git tag -a v2.4.3 -m "MSPA 2.4.3 standalone builds (optimized C)"
-git push origin v2.4.3
+git tag -a v2.4.4 -m "MSPA 2.4.4 standalone builds (optimized C)"
+git push origin v2.4.4
 ```
 
 ## 6. Create the release
@@ -74,11 +74,11 @@ git push origin v2.4.3
 With the GitHub CLI:
 
 ```sh
-gh release create v2.4.3 \
-  release/mspa-2.4.3/*.tar.gz \
-  release/mspa-2.4.3/*.zip \
-  release/mspa-2.4.3/SHA256SUMS \
-  --title "MSPA 2.4.3 standalone builds (optimized C)" \
+gh release create v2.4.4 \
+  release/mspa-2.4.4/*.tar.gz \
+  release/mspa-2.4.4/*.zip \
+  release/mspa-2.4.4/SHA256SUMS \
+  --title "MSPA 2.4.4 standalone builds (optimized C)" \
   --notes-file RELEASE_NOTES.md
 ```
 
@@ -87,14 +87,16 @@ Or create the release in the web UI and upload the same files manually.
 ## 7. Release notes template
 
 ```markdown
-## MSPA 2.4.3 standalone builds (optimized C)
+## MSPA 2.4.4 standalone builds (optimized C)
 
 Prebuilt binaries for five platforms plus a Linux x86_64 compatibility build.
 No Python, GDAL, PROJ or mial4mspa installation is required on the target
 machine.  The MSPA engine remains version 2.4.
 
-This release adds the GTB `ImageDescription`/`Software` header and preserves
-GeoTIFF georeferencing tags from the input.  The output is pixel-identical to
+This release renames the amended source snapshot from `mial-master` to
+`mial4mspa` and updates the build paths and documentation; binary behaviour
+is unchanged.  It keeps the GTB `ImageDescription`/`Software` header and
+GeoTIFF georeferencing tag preservation.  The output is pixel-identical to
 the archived baseline (`c-baseline-v2.4`), including a 214,000×152,000 Turkey
 map.  On that map (150 OpenMP threads) the optimized build used 10.2% less
 wall-clock time and 25.0% less peak RAM.  The measured peak-RAM factor dropped
@@ -102,12 +104,12 @@ from 24.0× to 18.0× the uncompressed input size.
 
 | Platform | File |
 |---|---|
-| Linux x86_64 | `mspa-2.4.3-linux-x86_64.tar.gz` |
-| Linux x86_64 (older glibc) | `mspa-2.4.3-linux-x86_64-glibc2.31.tar.gz` |
-| Linux aarch64 | `mspa-2.4.3-linux-aarch64.tar.gz` |
-| macOS Apple Silicon | `mspa-2.4.3-macos-arm64.tar.gz` |
-| Windows x86_64 | `mspa-2.4.3-windows-x86_64.zip` |
-| Windows ARM64 | `mspa-2.4.3-windows-arm64.zip` |
+| Linux x86_64 | `mspa-2.4.4-linux-x86_64.tar.gz` |
+| Linux x86_64 (older glibc) | `mspa-2.4.4-linux-x86_64-glibc2.31.tar.gz` |
+| Linux aarch64 | `mspa-2.4.4-linux-aarch64.tar.gz` |
+| macOS Apple Silicon | `mspa-2.4.4-macos-arm64.tar.gz` |
+| Windows x86_64 | `mspa-2.4.4-windows-x86_64.zip` |
+| Windows ARM64 | `mspa-2.4.4-windows-arm64.zip` |
 
 The default Linux x86_64 and aarch64 binaries are built on Ubuntu 22.04 and
 require **GLIBC 2.34 or newer** (tested with GLIBC 2.35).  The extra
@@ -118,7 +120,7 @@ The macOS archive contains a single self-contained executable. The binary
 is ad-hoc signed and not notarised. After extracting, clear the quarantine
 and run it:
 
-    cd mspa-2.4.3-macos-arm64
+    cd mspa-2.4.4-macos-arm64
     xattr -cr .
 
 Only a Developer ID signature plus Apple notarisation avoids the warning

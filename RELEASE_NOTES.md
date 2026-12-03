@@ -1,13 +1,17 @@
-## MSPA 2.4.3 standalone builds (optimized C)
+## MSPA 2.4.4 standalone builds (optimized C)
 
 Prebuilt binaries for five platforms plus a Linux x86_64 compatibility build.
 No Python, GDAL, PROJ or mial4mspa installation is required on the target
 machine. The MSPA engine remains **version 2.4**.
 
-This release adds the GTB-style `ImageDescription` and `Software` tags to the
-C output. When the input is a GeoTIFF, the standard GeoTIFF georeferencing
-tags, resolution and resolution unit are copied to the output; a plain TIFF
-input still produces a plain TIFF with the GTB metadata.
+This release renames the amended source snapshot from `mial-master` to
+`mial4mspa` and updates all build paths, the static library name and the
+documentation. The binary behaviour is unchanged.
+
+The C output still carries the GTB-style `ImageDescription` and `Software`
+tags. When the input is a GeoTIFF, the standard GeoTIFF georeferencing tags,
+resolution and resolution unit are copied to the output; a plain TIFF input
+still produces a plain TIFF with the GTB metadata.
 
 It also contains the optimized C implementation. The algorithm and every
 output class are unchanged: the result is pixel-identical to the archived
@@ -27,12 +31,12 @@ saved), with identical per-pixel output.
 
 | Platform | File |
 |---|---|
-| Linux x86_64 | `mspa-2.4.3-linux-x86_64.tar.gz` |
-| Linux x86_64 (older glibc) | `mspa-2.4.3-linux-x86_64-glibc2.31.tar.gz` |
-| Linux aarch64 | `mspa-2.4.3-linux-aarch64.tar.gz` |
-| macOS Apple Silicon | `mspa-2.4.3-macos-arm64.tar.gz` |
-| Windows x86_64 | `mspa-2.4.3-windows-x86_64.zip` |
-| Windows ARM64 | `mspa-2.4.3-windows-arm64.zip` |
+| Linux x86_64 | `mspa-2.4.4-linux-x86_64.tar.gz` |
+| Linux x86_64 (older glibc) | `mspa-2.4.4-linux-x86_64-glibc2.31.tar.gz` |
+| Linux aarch64 | `mspa-2.4.4-linux-aarch64.tar.gz` |
+| macOS Apple Silicon | `mspa-2.4.4-macos-arm64.tar.gz` |
+| Windows x86_64 | `mspa-2.4.4-windows-x86_64.zip` |
+| Windows ARM64 | `mspa-2.4.4-windows-arm64.zip` |
 
 The default Linux x86_64 and aarch64 binaries are built on Ubuntu 22.04 and
 require **GLIBC 2.34 or newer** (tested with the distribution GLIBC 2.35).
@@ -44,7 +48,7 @@ is ad-hoc signed and not notarised. After extracting, clear the quarantine
 and run it:
 
 ```sh
-cd mspa-2.4.3-macos-arm64
+cd mspa-2.4.4-macos-arm64
 xattr -cr .
 ```
 
