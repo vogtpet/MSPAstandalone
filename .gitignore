@@ -4,7 +4,7 @@
 *.o
 fsp
 fsp.exe
-libmiallib_mspa.a
+libmial4mspa_mspa.a
 
 mspa_linux
 mspa_linux_ARM
@@ -14,20 +14,20 @@ mspa_win64_ARM.exe
 
 source/mspa_dist_*/
 
-# miallib build tree and generated files
-source/mial-master/core/build/
-source/mial-master/xlisp/build/
-source/mial-master/core/c/banner.h
-source/mial-master/xlisp/c/banner_mialib.h
+# mial4mspa build tree and generated files
+source/mial4mspa/core/build/
+source/mial4mspa/xlisp/build/
+source/mial4mspa/core/c/banner.h
+source/mial4mspa/xlisp/c/banner_mialib.h
 
-# Files ignored by the upstream miallib project (not part of this build)
-source/mial-master/core/c/alloc.c
-source/mial-master/core/c/alloc.h
-source/mial-master/core/c/cluster.c
-source/mial-master/core/c/cluster.h
-source/mial-master/core/c/error.c
-source/mial-master/core/c/error.h
-source/mial-master/core/c/graph.c
+# Files ignored by the upstream source snapshot (not part of this build)
+source/mial4mspa/core/c/alloc.c
+source/mial4mspa/core/c/alloc.h
+source/mial4mspa/core/c/cluster.c
+source/mial4mspa/core/c/cluster.h
+source/mial4mspa/core/c/error.c
+source/mial4mspa/core/c/error.h
+source/mial4mspa/core/c/graph.c
 
 # ---------------------------------------------------------------------------
 # Test run artifacts (the test image source/testing/input.tif is tracked)

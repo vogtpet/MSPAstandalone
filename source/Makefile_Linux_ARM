@@ -2,7 +2,7 @@
 # MSPA driver makefile - Linux aarch64 / ARM64 (64 bit)
 #
 # Do not run this makefile directly: use ./source/deploy.sh Linux_ARM, which builds
-# the static library libmiallib_mspa.a (in mial-master/core/c) first.
+# the static library libmial4mspa_mspa.a (in mial4mspa/core/c) first.
 #
 # CPU portability: no -march / -march=native is used, so the binary runs on
 # any ARMv8-A (aarch64) CPU. The compiler default already targets the
@@ -11,7 +11,7 @@
 
 OBJ_FSP = corridor_lightmemt.o frag.o mia_parse.o
 
-MIALINC = mial-master/core/c
+MIALINC = mial4mspa/core/c
 
 CC = gcc
 
@@ -25,14 +25,14 @@ LDFLAGS = -O2 -fopenmp -static-libgcc -s
 # link it only when the toolchain actually provides it.
 SHARPYUV_LIB := $(shell f="$$($(CC) -print-file-name=libsharpyuv.a)"; test -f "$$f" && echo -lsharpyuv)
 
-LDLIBS = -Wl,--whole-archive libmiallib_mspa.a -Wl,--no-whole-archive \
+LDLIBS = -Wl,--whole-archive libmial4mspa_mspa.a -Wl,--no-whole-archive \
          -Wl,-Bstatic \
          -ltiff -lpng -lwebp -ljpeg -ljbig -lLerc $(SHARPYUV_LIB) \
          -ldeflate -lz -lzstd -llzma -lgomp -lstdc++ \
          -Wl,-Bdynamic \
          -lpthread -lm -ldl -lc
 
-fsp: $(OBJ_FSP) libmiallib_mspa.a
+fsp: $(OBJ_FSP) libmial4mspa_mspa.a
 	$(CC) $(LDFLAGS) -o fsp $(OBJ_FSP) $(LDLIBS)
 	cp fsp mspa_linux_ARM
 

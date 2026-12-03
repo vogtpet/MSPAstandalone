@@ -1,9 +1,10 @@
-# Local modifications to miallib
+# Local modifications to mial4mspa
 
-This directory is a snapshot of the JRC miallib source used by the standalone
-MSPA build (upstream snapshot of 2026-10-20, see `../ReadmeCompile.docx`).
-The upstream code targets Linux x86_64. The changes below let the same source
-tree compile and run on Linux, MS-Windows and macOS, on x86_64 and aarch64.
+This directory is the amended mial4mspa source used by the standalone MSPA
+build (based on the JRC upstream snapshot of 2026-10-20, see
+`../ReadmeCompile.docx`). The upstream code targets Linux x86_64. The changes
+below let the same source tree compile and run on Linux, MS-Windows and macOS,
+on x86_64 and aarch64.
 
 ## Files changed
 
@@ -13,7 +14,7 @@ tree compile and run on Linux, MS-Windows and macOS, on x86_64 and aarch64.
 * use the OpenMP flags of the active compiler (GCC vs Clang),
 * respect `CC`/`CXX` given on the command line or in the environment,
 * accept platform include paths and other flags through `EXTRA_CFLAGS`,
-* build only the subset of miallib needed by MSPA, with `-DFSP`, and without
+* build only the subset of mial4mspa needed by MSPA, with `-DFSP`, and without
   GDAL, PROJ or FFTW,
 * removed the author-specific include paths (`/mnt/...`, `${CONDA_PREFIX}`).
 

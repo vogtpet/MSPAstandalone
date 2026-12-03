@@ -4,7 +4,7 @@
 #
 # Usage: ./source/deploy.sh <target>
 #
-# The script builds the static miallib library, compiles the MSPA driver,
+# The script builds the static mial4mspa library, compiles the MSPA driver,
 # creates a self-contained distribution directory and runs a test image
 # through the freshly built binary.
 # ---------------------------------------------------------------------------
@@ -231,17 +231,17 @@ fi
 cc_version="$("$LIB_CC" --version 2>/dev/null | head -n 1 || true)"
 echo "==> C compiler:      $LIB_CC${cc_version:+ ($cc_version)}"
 
-# 1. Build the static miallib library and copy it next to this script
-echo "==> Building libmiallib_mspa.a with $LIB_CC"
-make -C source/mial-master/core/c clean
-make -C source/mial-master/core/c -j"$jobs" \
+# 1. Build the static mial4mspa library and copy it next to this script
+echo "==> Building libmial4mspa_mspa.a with $LIB_CC"
+make -C source/mial4mspa/core/c clean
+make -C source/mial4mspa/core/c -j"$jobs" \
      CC="$LIB_CC" EXTRA_CFLAGS="$EXTRA_CFLAGS" \
-     ../build/lib/libmiallib_mspa.a
-if [ ! -f source/mial-master/core/build/lib/libmiallib_mspa.a ]; then
-    echo "ERROR: libmiallib_mspa.a was not created."
+     ../build/lib/libmial4mspa_mspa.a
+if [ ! -f source/mial4mspa/core/build/lib/libmial4mspa_mspa.a ]; then
+    echo "ERROR: libmial4mspa_mspa.a was not created."
     exit 1
 fi
-cp -f source/mial-master/core/build/lib/libmiallib_mspa.a source/
+cp -f source/mial4mspa/core/build/lib/libmial4mspa_mspa.a source/
 
 # 2. Compile the driver
 echo "==> Compiling source/$BINARY_NAME with source/$MAKEFILE"
@@ -394,9 +394,9 @@ fi
 
 # 6. Remove intermediate build files
 echo "==> Cleaning up intermediate files"
-make -C source/mial-master/core/c clean
+make -C source/mial4mspa/core/c clean
 make -C source -f "$MAKEFILE" clean
-rm -f source/libmiallib_mspa.a
+rm -f source/libmial4mspa_mspa.a
 rm -f "$TIFFCMP"
 
 echo

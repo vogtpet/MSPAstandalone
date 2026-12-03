@@ -5,7 +5,7 @@
 This repository contains the complete source code and build setup needed to
 compile the standalone MSPA command line tool (version 2.4) for five
 operating system / CPU architecture combinations. The resulting binaries are
-self-contained: they do not require a Python, GDAL, PROJ or miallib
+self-contained: they do not require a Python, GDAL, PROJ or mial4mspa
 installation on the target machine.
 
 MSPA is a sequence of mathematical morphological operators that classifies
@@ -203,7 +203,7 @@ source/                 all files needed to build and test MSPA
   frag.c / frag.h       command line handling
   mia_parse.c / .h      generic argument parser
   ReadmeCompile.docx    detailed build instructions (Word document)
-  mial-master/          miallib source code and public headers
+  mial4mspa/          mial4mspa source code and public headers
                         (the driver includes them directly; see
                         "Upstream modifications")
   testing/              smoke test image, reference outputs and comparison tool
@@ -233,7 +233,7 @@ match the host operating system and CPU architecture, because the makefiles
 do not cross-compile. The compiler can be overridden with `MSPA_CC=<compiler>`;
 on macOS the installed Homebrew GCC is detected automatically.
 
-All files needed to build and test MSPA are in [`source/`](source/) — the makefiles, driver sources, miallib, `deploy.sh` and the detailed build document.
+All files needed to build and test MSPA are in [`source/`](source/) — the makefiles, driver sources, mial4mspa, `deploy.sh` and the detailed build document.
 
 ### Linux x86_64 and Linux aarch64
 
@@ -346,7 +346,7 @@ to `@executable_path`. The release build sets `MSPA_DEFLATE_A` and
 ## What `source/deploy.sh` does
 
 1. checks that the requested target matches the host OS and CPU architecture;
-2. builds the static library `libmiallib_mspa.a` from `source/mial-master/core/c`;
+2. builds the static library `libmial4mspa_mspa.a` from `source/mial4mspa/core/c`;
 3. compiles the MSPA driver with the platform makefile;
 4. creates `source/mspa_dist_<target>/` and copies the executable;
 5. on macOS, bundles and re-signs dynamic libraries when the codecs are
@@ -473,7 +473,7 @@ A machine-readable version is available in [`CITATION.cff`](CITATION.cff).
 
 ## License
 
-MSPA and miallib are free software: you can redistribute them and/or modify
+MSPA and mial4mspa are free software: you can redistribute them and/or modify
 them under the terms of the **GNU General Public License, version 3 or later**
 (GPL-3.0-or-later). See [LICENSE](LICENSE) for the full text.
 
@@ -484,15 +484,18 @@ FOR A PARTICULAR PURPOSE.
 ## Third-party components
 
 The binaries link the following libraries. Their licences are compatible with
-the GPL; the upstream notices are retained in `source/mial-master/` and in the
+the GPL; the upstream notices are retained in `source/mial4mspa/` and in the
 respective library packages.
 
-* miallib (JRC, GPL-3.0-or-later) – image processing library
+* mial4mspa (JRC, GPL-3.0-or-later) – image processing library
 * libtiff (libtiff licence), libjpeg-turbo (BSD/IJG), libpng (libpng licence),
   libwebp (BSD), jbigkit (GPL-2.0-or-later), zlib (zlib licence), zstd (BSD/GPL-2.0),
   xz/liblzma (public domain), libdeflate (MIT), Lerc (Apache-2.0)
 
 ## Upstream modifications
+
+In this section, *miallib* refers to the original JRC library; the amended
+snapshot used by this build is called *mial4mspa*.
 
 The source code of MSPAstandalone (`source/`) is based on a snapshot of the JRC
 sources [miallib](https://github.com/ec-jrc/jeolib-miallib) and
@@ -510,7 +513,7 @@ same source tree compile and run on Windows and macOS, on x86_64 and aarch64:
   TIFF software tag and input handling remain unchanged.
 
 The exact list of modified files is in
-[`source/mial-master/MODIFICATIONS.md`](source/mial-master/MODIFICATIONS.md).
+[`source/mial4mspa/MODIFICATIONS.md`](source/mial4mspa/MODIFICATIONS.md).
 
 ## Documentation
 

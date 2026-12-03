@@ -1,3 +1,7 @@
+> **Note:** this is the upstream *miallib* README, retained for reference.
+> The amended snapshot used by MSPAstandalone is called *mial4mspa*; see
+> [`MODIFICATIONS.md`](MODIFICATIONS.md).
+
 Welcomne to miallib!
 
 # Installation

@@ -23,7 +23,7 @@ keywords:
   - morphological image analysis
   - remote sensing
   - landscape ecology
-  - miallib
+  - mial4mspa
 references:
   - type: article
     title: "Morphological segmentation of binary patterns"

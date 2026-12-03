@@ -2,7 +2,7 @@
 # MSPA driver makefile - macOS aarch64 / Apple Silicon (Homebrew GCC)
 #
 # Do not run this makefile directly: use ./source/deploy.sh macOS_ARM, which builds
-# the static library libmiallib_mspa.a (in mial-master/core/c) first and
+# the static library libmial4mspa_mspa.a (in mial4mspa/core/c) first and
 # bundles the two remaining dynamic libraries with install_name_tool.
 #
 # CPU portability: no -march / -march=native is used, so the binary runs on
@@ -25,7 +25,7 @@ export MACOSX_DEPLOYMENT_TARGET := $(MACOSX_MIN)
 
 OBJ_FSP = corridor_lightmemt.o frag.o mia_parse.o
 
-MIALINC = mial-master/core/c
+MIALINC = mial4mspa/core/c
 
 # Use the installed Homebrew GCC. The major version is detected at build time;
 # override with `make CC=...` or through source/deploy.sh / MSPA_CC.
@@ -70,7 +70,7 @@ STATIC_LIBS = \
 	$(BREW_PREFIX)/opt/webp/lib/libsharpyuv.a \
 	$(GOMP_LIB)
 
-fsp: $(OBJ_FSP) libmiallib_mspa.a
+fsp: $(OBJ_FSP) libmial4mspa_mspa.a
 	@missing=""; for f in $(STATIC_LIBS); do \
 	  [ -f "$$f" ] || missing="$$missing $$f"; done; \
 	if [ -n "$$missing" ]; then \
@@ -80,7 +80,7 @@ fsp: $(OBJ_FSP) libmiallib_mspa.a
 	  exit 1; fi
 	$(CC) -O2 -fopenmp -static-libgcc -static-libstdc++ \
 		-mmacosx-version-min=$(MACOSX_MIN) -o fsp $(OBJ_FSP) \
-		-Wl,-force_load,libmiallib_mspa.a \
+		-Wl,-force_load,libmial4mspa_mspa.a \
 		-L$(BREW_PREFIX)/lib \
 		$(STATIC_LIBS) \
 		$(DEFLATE_LINK) $(LERC_LINK) -lz -lstdc++ -lpthread -lm -ldl

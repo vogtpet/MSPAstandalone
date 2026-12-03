@@ -13,7 +13,7 @@ source is archived at tag `c-baseline-v2.4`.
 - If the version changes, update:
   - `source/mia_parse.h` (`MIA_ADVERTISE`)
   - `source/corridor_lightmemt.c` (the `desc` string)
-  - `source/mial-master/core/c/imio.c` (the TIFF `Software` tag)
+  - `source/mial4mspa/core/c/imio.c` (the TIFF `Software` tag)
   - `README.md` (archive names and version)
   - `CITATION.cff` (`version`, `date-released`)
 - Commit and push.
@@ -90,7 +90,7 @@ Or create the release in the web UI and upload the same files manually.
 ## MSPA 2.4.3 standalone builds (optimized C)
 
 Prebuilt binaries for five platforms plus a Linux x86_64 compatibility build.
-No Python, GDAL, PROJ or miallib installation is required on the target
+No Python, GDAL, PROJ or mial4mspa installation is required on the target
 machine.  The MSPA engine remains version 2.4.
 
 This release adds the GTB `ImageDescription`/`Software` header and preserves

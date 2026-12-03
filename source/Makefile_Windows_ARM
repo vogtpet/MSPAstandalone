@@ -2,7 +2,7 @@
 # MSPA driver makefile - MS-Windows aarch64 / ARM64 (MSYS2 CLANGARM64)
 #
 # Do not run this makefile directly: use ./source/deploy.sh Windows_ARM, which
-# builds the static library libmiallib_mspa.a (in mial-master/core/c) first.
+# builds the static library libmial4mspa_mspa.a (in mial4mspa/core/c) first.
 #
 # CPU portability: no -march / -march=native is used, so the binary runs on
 # any ARMv8-A (aarch64) Windows CPU.
@@ -10,7 +10,7 @@
 
 OBJ_FSP = corridor_lightmemt.o frag.o mia_parse.o
 
-MIALINC = mial-master/core/c
+MIALINC = mial4mspa/core/c
 
 CC = gcc
 LD = g++
@@ -20,7 +20,7 @@ CFLAGS = -std=c99 -O2 -Wall -fopenmp \
 
 LDFLAGS = -s -static -fopenmp -Wl,--stack,16777216
 
-LDLIBS = libmiallib_mspa.a \
+LDLIBS = libmial4mspa_mspa.a \
          -ltiff -lpng -lwebp -ljpeg -ljbig -lLerc -lsharpyuv \
          -ldeflate -lz -lzstd -llzma \
          -lomp -lc++ -lm
@@ -44,7 +44,7 @@ ifeq ($(OS),Windows_NT)
     endif
 endif
 
-fsp$(EXE): $(OBJ_FSP) libmiallib_mspa.a
+fsp$(EXE): $(OBJ_FSP) libmial4mspa_mspa.a
 	-$(RM) fsp$(EXE) mspa_win64_ARM$(EXE)
 	$(LD) $(LDFLAGS) -o fsp$(EXE) $(OBJ_FSP) $(LDLIBS)
 	$(CP) fsp$(EXE) mspa_win64_ARM$(EXE)

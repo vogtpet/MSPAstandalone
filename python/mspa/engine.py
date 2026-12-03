@@ -1,13 +1,13 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Derived from the miallib MSPA implementation,
+# Derived from the JRC MSPA implementation,
 # Copyright (C) 2008-2026 European Union (Joint Research Centre).
 """
 Pure-Python engine for Morphological Spatial Pattern Analysis (MSPA).
 
 This module is a native-Python re-implementation of the MSPA algorithm
 (``segmentBinaryPatterns``) originally written in C by Pierre Soille and
-Peter Vogt as part of the ``miallib`` library (GuidosToolbox). It reproduces
-the GTB/miallib MSPA result without a compiled C extension and is the
+Peter Vogt as part of the JRC MSPA implementation (GuidosToolbox). It reproduces
+the GTB/mial4mspa MSPA result without a compiled C extension and is the
 alternative implementation in ``python/``.
 
 Public entry point
@@ -20,14 +20,14 @@ Public entry point
 
 Fidelity
 --------
-Bit-for-bit identical to the miallib MSPA C code on the repository test image
+Bit-for-bit identical to the mial4mspa MSPA C code on the repository test image
 for the default, 4-connectivity and edge-width-5 reference runs, and across
 the wider parameter sweep described in ``python/README.md``.  The frame
 handling in ``fm_preproc2`` reproduces the C code exactly, including the
 corner quadrants: the earlier trial left these at zero, which changed a
 handful of border pixels.
 
-Algorithm map (miallib source -> function here)
+Algorithm map (mial4mspa source -> function here)
 -----------------------------------------------
   segmentBinaryPatterns (mspa.c) -> segment_binary_patterns
   getcore / getexternalboundary / getpatch / uc_fillhole / setedges (mspa.c)
@@ -36,7 +36,7 @@ Algorithm map (miallib source -> function here)
   ced constrained geodesic Euclidean distance (ced.c)
   getconnector2core / getcorridor (mspa.c)
 
-Original MSPA algorithm (c) Pierre Soille and Peter Vogt (miallib, GPL v3);
+Original MSPA algorithm (c) Pierre Soille and Peter Vogt (JRC, GPL v3);
 see http://dx.doi.org/10.1016/j.patrec.2008.10.015
 """
 
@@ -647,7 +647,7 @@ def _edt(mask: np.ndarray) -> np.ndarray:
     """
     Exact Euclidean distance transform of a binary mask: for each nonzero
     pixel, distance to the nearest zero pixel. Equivalent to
-    sqrt(sqedt(mask)) in miallib (uc_sqedt is the error-free EDT).
+    sqrt(sqedt(mask)) in mial4mspa (uc_sqedt is the error-free EDT).
     """
     return _ndi.distance_transform_edt(mask.astype(bool))
 
@@ -684,7 +684,7 @@ def _nb_sqedt(mask, nt):
     ``nt`` column/row chunks (instead of one ``prange`` iteration per row),
     which keeps the function cacheable and avoids recompiling on every
     process start.  ``mask`` is uint8; the result is uint32 squared distance,
-    matching the miallib sqedt type for images up to 65535 px per side.
+    matching the mial4mspa sqedt type for images up to 65535 px per side.
     """
     ny, nx = mask.shape
     g = np.empty((ny, nx), dtype=np.uint32)
@@ -730,7 +730,7 @@ def _nb_sqedt(mask, nt):
 def _nb_edt_band64(mask, nt, threshold, strict):
     """Thresholded exact EDT for images wider than 65535 px.
 
-    miallib switches to ``ucu64_sqedt`` above 65535 px per side and compares
+    mial4mspa switches to ``ucu64_sqedt`` above 65535 px per side and compares
     a double-precision distance.  This kernel reproduces its two passes but
     writes only the thresholded uint8 mask, avoiding a full float64/uint64
     distance image (which would need another 8 bytes per pixel).
@@ -790,7 +790,7 @@ def _nb_edt_band64(mask, nt, threshold, strict):
 def _edt32(mask: np.ndarray) -> np.ndarray:
     """Distance transform with the C code's numeric types.
 
-    For images up to 65535 px per side miallib uses uint32 squared distances:
+    For images up to 65535 px per side mial4mspa uses uint32 squared distances:
     it converts them to float32, takes a float32 square root and compares with
     a float32 threshold.  Above that it uses uint64 distances, converts them
     to double and compares in double precision.  Reproduce both so threshold
@@ -1249,7 +1249,7 @@ def _q_look(q, qlook, qtail):
 
 @njit(cache=True)
 def _nb_ced(pr, pm, nx, ny, q):
-    """Numba implementation of miallib's ced().
+    """Numba implementation of mial4mspa's ced().
 
     pr/pm are flat uint8 arrays of the one-pixel-framed reference/mask.
     px/py are int16 vectors, pb and the result are float32, matching ced.c.
@@ -1479,7 +1479,7 @@ def _rq_remove(q, head, tail, count):
 
 @njit(cache=True)
 def _nb_wsfah(out, domain_flat, H, W, graph, q):
-    """Numba core for miallib wsfah, operating in place on one label image.
+    """Numba core for mial4mspa wsfah, operating in place on one label image.
 
     ``out`` holds core labels (0 = to flood).  Seeded pixels are temporarily
     marked with ``LABEL_MSB`` exactly as in uc_u32_wsfah, so a single int32
@@ -1558,7 +1558,7 @@ def _wsfah(labels: np.ndarray, domain: np.ndarray, graph: int,
            copy: bool = True) -> np.ndarray:
     """
     Flat-landscape watershed-from-markers by ordered FIFO flooding, a faithful
-    port of miallib ``wsfah`` (wsfah.c) as invoked by getcorridor.
+    port of mial4mspa ``wsfah`` (wsfah.c) as invoked by getcorridor.
 
     getcorridor calls ``wsfah(lbl, imref, graph, 254)`` where the reference
     image ``imref`` is 0 on the flood domain ``(opening|connector)`` and 255
@@ -1570,7 +1570,7 @@ def _wsfah(labels: np.ndarray, domain: np.ndarray, graph: int,
     Reproducing *this* flood rather than a generic distance watershed matters:
     scipy/skimage break plateau ties by distance, which can hand a whole thin
     connector to a single core and collapse the bridge test to a loop. The
-    miallib flood instead lets both cores reach the connector, so a 1-px neck
+    mial4mspa flood instead lets both cores reach the connector, so a 1-px neck
     between two distinct cores keeps labels from both (-> bridge). See the
     neighbour ordering in set_shift (setshft.c) and the 4-then-8 seeding of
     uc_u32_wsfah: for graph==8 the 4-connected neighbours of every marker are
@@ -1629,7 +1629,7 @@ def _wsfah_py_reference(labels: np.ndarray, domain: np.ndarray, graph: int) -> n
     out = labels.astype(np.int64).copy()
     out[~domain.astype(bool)] = -1              # walls: never floodable
 
-    # neighbour offsets in miallib set_shift order (setshft.c)
+    # neighbour offsets in mial4mspa set_shift order (setshft.c)
     if graph == 8:
         # 4-connected first, diagonals second (matches uc_u32_wsfah seeding)
         n4 = [(-1, 0), (0, -1), (1, 0), (0, 1)]   # N, W, S, E
@@ -1688,10 +1688,10 @@ def getcorridor(connector: np.ndarray, core: np.ndarray, opening: np.ndarray,
 
     A connector segment whose flooded core-ids span >= 2 distinct cores joins
     different objects (BRIDGE); a segment touching a single core only loops
-    back to it (LOOP). The flood is miallib's ordered FIFO ``_wsfah`` (not a
+    back to it (LOOP). The flood is mial4mspa's ordered FIFO ``_wsfah`` (not a
     distance watershed) so a 1-px neck between two cores is correctly bridged.
 
-    miallib ``label()`` zeroes the outer one-pixel border of its copy before
+    mial4mspa ``label()`` zeroes the outer one-pixel border of its copy before
     labelling (the 3x3 structuring element's frame) and numbers components
     from 2.  The border clipping is reproduced; the absolute ids do not
     matter because only the per-segment id range is used.

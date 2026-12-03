@@ -5,7 +5,7 @@
 # Detect the system architecture
 UNAME_M := $(shell uname -m)
 
-BASE       = miallib
+BASE       = mial4mspa
 TARGET     = lib$(BASE)
 # Respect CC/CXX given on the command line or in the environment (source/deploy.sh
 # passes the compiler of the target, e.g. the Homebrew GCC on macOS). Only fall back

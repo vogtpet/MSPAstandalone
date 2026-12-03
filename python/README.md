@@ -35,8 +35,8 @@ reproduces these implementation details:
   anchor** in place before thinning;
 * `ced` uses a one-pixel frame and keeps its distance accumulator in float32;
 * thresholds (`size*edu`) and the distance transforms are evaluated in float32,
-  as in miallib, so threshold ties (for example `eew=1.02` or `4.02`) match;
-* `label()` clips a one-pixel border before labelling (and miallib starts
+  as in mial4mspa, so threshold ties (for example `eew=1.02` or `4.02`) match;
+* `label()` clips a one-pixel border before labelling (and mial4mspa starts
   component ids at 2);
 * `wsfah` zeroes a one-pixel border and seeds/floods neighbours in N, W, S, E
   order;
@@ -329,7 +329,7 @@ MSPA: setedges iteration 2
 ...
 ```
 
-On maps wider or taller than 65535 px, miallib uses 64-bit squared distances;
+On maps wider or taller than 65535 px, mial4mspa uses 64-bit squared distances;
 the Python engine now uses a fused parallel 64-bit EDT for that case instead
 of falling back to scipy's serial distance transform.
 
@@ -396,10 +396,10 @@ All parity cases passed.
 
 ## Provenance
 
-The engine is derived from the miallib MSPA implementation by Pierre Soille
+The engine is derived from the mial4mspa MSPA implementation by Pierre Soille
 and Peter Vogt (European Commission, Joint Research Centre), distributed
 under GPL-3.0-or-later, and from the pyGuidos pure-Python work.  The algorithm
-map in `mspa/engine.py` names the miallib functions each part replaces.
+map in `mspa/engine.py` names the mial4mspa functions each part replaces.
 
 ## Memory-mapped mode
 
@@ -514,7 +514,7 @@ and is wider than 65535 px.
 * adaptive index queues: `int32` below 2³¹ pixels, `int64` only for larger
   maps, so normal-size rasters keep the smaller memory footprint;
 * a fused parallel 64-bit EDT for maps wider/taller than 65535 px, matching
-  miallib's `t_UINT64` path instead of falling back to SciPy's serial EDT;
+  mial4mspa's `t_UINT64` path instead of falling back to SciPy's serial EDT;
 * per-stage progress/timing output in the CLI (`--quiet` to suppress), so
   long serial stages are visible;
 * a storage-only memory-mapped mode for rasters beyond RAM (see above), with

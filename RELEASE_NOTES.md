@@ -1,7 +1,7 @@
 ## MSPA 2.4.3 standalone builds (optimized C)
 
 Prebuilt binaries for five platforms plus a Linux x86_64 compatibility build.
-No Python, GDAL, PROJ or miallib installation is required on the target
+No Python, GDAL, PROJ or mial4mspa installation is required on the target
 machine. The MSPA engine remains **version 2.4**.
 
 This release adds the GTB-style `ImageDescription` and `Software` tags to the

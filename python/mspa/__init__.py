@@ -1,7 +1,7 @@
 """Pure-Python Morphological Spatial Pattern Analysis (MSPA).
 
 The public entry point is :func:`segment_binary_patterns`, a port of the
-miallib ``segmentBinaryPatterns`` / ``fsp`` implementation used by the
+mial4mspa ``segmentBinaryPatterns`` / ``fsp`` implementation used by the
 standalone MSPA C program.  See ``python/README.md`` for details.
 """
 
