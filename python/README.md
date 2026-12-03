@@ -396,7 +396,7 @@ All parity cases passed.
 
 ## Provenance
 
-The engine is derived from the mial4mspa MSPA implementation by Pierre Soille
+The engine is derived from the miallib MSPA implementation by Pierre Soille
 and Peter Vogt (European Commission, Joint Research Centre), distributed
 under GPL-3.0-or-later, and from the pyGuidos pure-Python work.  The algorithm
 map in `mspa/engine.py` names the mial4mspa functions each part replaces.
